@@ -7,10 +7,11 @@ import {createTownResident} from './world-actors.js';
 import {createMonsterModel} from './monster-models.js';
 import {northWarp} from './town-layout.js';
 
-import {fieldGates,dungeonGate,obstacleIndex,withinMap} from './map-scale.js';
+import {plazaWarp,meadowWarp,fieldGates,dungeonGate,obstacleIndex,withinMap} from './map-scale.js';
+import {setting} from './journey-rules.js';
 const markerSet = {
-  town: [{id:'keeper', x:-2, z:1, radius:.67}, {id:'trainer', x:-4.8, z:4.9, radius:.76}, {id:'outfitter', x:5.8, z:1.15, radius:.70}, {id:'exit', ...northWarp, to:'field', arrival:'return'}],
-  field: [{id:'return', x:0, z:fieldGates.south, to:'town', arrival:'exit'}, {id:'exit', x:0, z:fieldGates.north, to:'dungeon', arrival:'return'}],
+  town: [{id:'keeper', x:-2, z:1, radius:.67}, {id:'trainer', x:-4.8, z:4.9, radius:.76}, {id:'outfitter', x:5.8, z:1.15, radius:.70}, {id:'exit', ...plazaWarp, to:'field', arrival:'return'}, {id:'outerExit', ...northWarp, to:'field', arrival:'return'}],
+  field: [{id:'return', x:0, z:fieldGates.south, to:'town', arrival:'exit'}, {id:'exit', ...meadowWarp, to:'dungeon', arrival:'return'}, {id:'outerExit', x:0, z:fieldGates.north, to:'dungeon', arrival:'return'}],
   dungeon: [{id:'return', x:0, z:dungeonGate, to:'field', arrival:'exit'}]
 };
 const residents={
@@ -29,7 +30,7 @@ function badge(info){
 }
 function makeMarkers(group,markers,floorHeight) {
   const people=[],portals=[],loads=[];
-  for(const {id,x,z} of markers){
+  for(const {id,x,z,to} of markers){
     const info=residents[id],floor=floorHeight(x,z);
     if(info&&!['mesh','cc0'].includes(new URLSearchParams(location.search).get('actors'))){
       loads.push(new T.TextureLoader().loadAsync(info.url).then(texture=>{
@@ -54,6 +55,8 @@ function makeMarkers(group,markers,floorHeight) {
       }));
     }else{
       const portal=createWarpPortal();portal.group.name='Warp gate '+id;
+      const title=new T.Sprite(new T.SpriteMaterial({map:badge({icon:'✦',role:setting[to].name,tint:'#b9f9ff'}),depthWrite:false,transparent:true}));
+      title.name='Warp destination';title.scale.set(4.25,1.26,1);title.position.y=3.95;portal.group.add(title);
       portal.group.position.set(x,floor,z);group.add(portal.group);portals.push(portal);
     }
   }

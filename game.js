@@ -290,7 +290,11 @@ function minimap(){
     c.stroke();c.setLineDash([]);
     const end=route[route.length-1];c.beginPath();c.arc(x(end.x),z(end.z),3,0,2*Math.PI);c.fillStyle='#ffe196';c.fill();
   }
-  for(const l of town.landmarks){c.fillStyle=l.id==='keeper'?'#ffe0a0':'#91fcda';c.fillRect(x(l.x)-2,z(l.z)-2,5,5);}
+  for(const l of town.landmarks){
+    if(l.to){
+      c.beginPath();c.arc(x(l.x),z(l.z),5,0,Math.PI*2);c.fillStyle='#58427e';c.fill();c.strokeStyle='#f3dcff';c.lineWidth=2;c.stroke();
+    }else{c.fillStyle=l.id==='keeper'?'#ffe0a0':'#91fcda';c.fillRect(x(l.x)-2,z(l.z)-2,5,5);}
+  }
   for(const e of expedition.enemies){if(!e.hp)continue;c.fillStyle='#f79484';c.fillRect(x(e.x)-1,z(e.z)-1,3,3);}
   if(wide){c.fillStyle='#cea571';c.fillRect(x(town.target.x)-2,z(town.target.z)-2,4,4);}
   c.save();c.translate(x(town.player.x),z(town.player.z));c.rotate(town.heading);c.strokeStyle='#173745';c.lineWidth=1.5;c.beginPath();c.moveTo(0,-5);c.lineTo(4,4);c.lineTo(0,2);c.lineTo(-4,4);c.closePath();c.fillStyle='#b5fff5';c.fill();c.stroke();c.restore();

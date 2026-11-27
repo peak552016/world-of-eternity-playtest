@@ -1,7 +1,9 @@
 #play #openZoneMap{pointer-events:auto;cursor:pointer;touch-action:manipulation}
 #openZoneMap:active canvas{transform:scale(.95)}
 #zoneMap{box-sizing:border-box;width:min(92vw,780px);max-width:none;max-height:95dvh;margin:auto;padding:14px;background:#162c30;color:#fff1ce;border:1px solid #a59569;border-radius:12px;font-family:var(--script)}
-#zoneMap[open]{display:grid;gap:8px;grid-template-rows:auto minmax(0,1fr) auto}
+#zoneMap #chartGates{display:flex;flex-wrap:wrap;gap:6px}
+#zoneMap #chartGates button{width:auto;height:auto;min-height:32px;padding:3px 10px;color:#f3e8ff;font:600 13px var(--script);border-color:#9e83b7}
+#zoneMap[open]{display:grid;gap:8px;grid-template-rows:auto minmax(0,1fr) auto auto}
 #zoneMap::backdrop{background:#091920b8}
 #zoneMap header,#zoneMap footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 #zoneMap h2{margin:0;font:700 clamp(17px,3vh,25px)/1.25 var(--script)}

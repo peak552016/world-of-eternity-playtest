@@ -69,6 +69,7 @@ export function startJourney(town,route,data,profile,ui){
     $('scrollBtn').title='คัมภีร์ Fire Ball · กด X';$('trainingObjective').hidden=true;
   }
   let occupiedGate=null;
+  const returnGate={};
   function change(next,entrance){
     clearPath();ui.clear();aimSlot=clickTarget=occupiedGate=null;zone=next;drop=null;$('cardDrop').hidden=true;town.setZone(next,entrance);
     $('doorBtn').hidden=true;
@@ -88,9 +89,10 @@ export function startJourney(town,route,data,profile,ui){
     if(!gate||dist(town.player,gate)>1.0)return;
     if(occupiedGate===id)return;
     occupiedGate=id;
-    if(id==='exit'&&zone==='town'&&progress.stage===0){msg('รับภารกิจแรกจากผู้ดูแลหอระฆังก่อนออกเมือง');return;}
-    if(id==='exit'&&zone==='field'&&progress.stage<3){msg('ตามรอยหยดวารีและหนอนใบระฆังให้ครบก่อน');return;}
-    change(gate.to,gate.arrival);
+    if(gate.to==='field'&&zone==='town'&&progress.stage===0){msg('รับภารกิจแรกจากผู้ดูแลหอระฆังก่อนออกเมือง');return;}
+    if(gate.to==='dungeon'&&zone==='field'&&progress.stage<3){msg('ตามรอยหยดวารีและหนอนใบระฆังให้ครบก่อน');return;}
+    if(id!=='return')returnGate[zone]=id;
+    change(gate.to,id==='return'?(returnGate[gate.to]??gate.arrival):gate.arrival);
   }
   function go(pos,reach,arrive,points=findRoute(town.player,pos,reach,town.canWalk)){
     clearPath();if(!auto)ui.clear();
@@ -107,6 +109,13 @@ export function startJourney(town,route,data,profile,ui){
     go(point,reach,()=>msg('ถึงจุดหมายแล้ว'),points);
     if(points.length)msg('กำลังเดินไปที่ '+Math.round(point.x)+' , '+Math.round(point.z));
     return true;
+  }
+  function walkToGate(id){
+    const gate=town.landmarks.find(l=>l.id===id&&l.to);if(!gate)return false;
+    const reach=.60,points=findRoute(town.player,gate,reach,town.canWalk);
+    if(!points)return false;
+    stop();aimSlot=null;selected=null;
+    go(gate,reach,()=>use(id),points);return true;
   }
   function travel(key){
     const land=town.landmarks.find(l=>l.id===key);
@@ -326,7 +335,7 @@ export function startJourney(town,route,data,profile,ui){
     if(d.dataset.id==='keeper' && (progress.stage===0||progress.stage===5))journal.open();else travel(d.dataset.id);}
   $('guide').onclick=toggleAuto;$('doorBtn').onclick=interact;$('scrollBtn').onclick=()=>cast(6);
   change('town');showAuto();
-  return {cast,tick,pick,label,interact,levels,walkTo,
+  return {cast,tick,pick,label,interact,levels,walkTo,walkToGate,
     approachDummy(at,reach,arrive){if(zone==='town'){stop();go(at,reach,arrive);}},
     get lockedEnemy(){return selected==null?null:enemies.find(e=>e.id===selected&&e.hp>0);},
     get gear(){return gear;},get cardCount(){return Object.values(progress.cards).reduce((n,i)=>n+i,0);},

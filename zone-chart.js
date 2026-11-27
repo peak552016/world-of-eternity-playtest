@@ -67,6 +67,13 @@ export function bindZoneChart(getGame,clearInput){
     clearInput();zoom=1;cx=cz=0;drag=cursor=null;
     $('zoneMapTitle').textContent=setting[expedition.zone].name;
     const {columns,rows}=maps[expedition.zone];$('zoneMapSize').textContent=columns+' × '+rows+' ช่อง';
+    const gates=$('chartGates');gates.replaceChildren();
+    const nearest=new Map(),distance=g=>Math.hypot(g.x-town.player.x,g.z-town.player.z);
+    for(const g of town.landmarks)if(g.to&&(!nearest.has(g.to)||distance(g)<distance(nearest.get(g.to))))nearest.set(g.to,g);
+    for(const g of nearest.values()){
+      const b=document.createElement('button');b.type='button';b.textContent='✦ เดินไปวาร์ปสู่'+setting[g.to].name;
+      b.onclick=()=>{if(expedition.walkToGate(g.id))dialog.close();else status.textContent='หาทางไปประตูวาร์ปไม่ได้';};gates.append(b);
+    }
     status.textContent=hint;dialog.showModal();paint();
   };
   $('closeZoneMap').onclick=()=>dialog.close();

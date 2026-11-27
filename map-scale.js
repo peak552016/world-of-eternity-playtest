@@ -6,6 +6,8 @@ export const maps=Object.fromEntries(Object.entries(grids).map(([name,[columns,r
   return [name,Object.freeze({columns,rows,source,halfX,halfZ})];
 }));
 export const fieldGates={south:maps.field.halfZ-6,north:6-maps.field.halfZ};
+export const plazaWarp=Object.freeze({x:3.8,z:-1.25});
+export const meadowWarp=Object.freeze({x:0,z:fieldGates.south-36});
 export const dungeonGate=maps.dungeon.halfZ-6;
 export function withinMap(name,x,z){
   const {halfX,halfZ}=maps[name];

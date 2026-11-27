@@ -98,7 +98,8 @@ const veilFragment=`
     float lip=exp(-max(edge,0.)*17.);
     vec3 pigment=mix(vec3(.04,.20,.43),vec3(.04,.68,.70),water*.72+lip*.22);
     pigment+=vec3(.13,.32,.31)*filament+vec3(.23,.44,.35)*lip;
-    float alpha=.43+.14*water+.23*lip+.13*filament;
+    pigment+=vec3(.13,.17,.35)*(1.-smoothstep(.08,.83,r));
+    float alpha=.77+.08*water+.11*lip+.04*filament;
     float floorFade=smoothstep(0.,.065,vUv.y);
     gl_FragColor=vec4(pigment,alpha*floorFade*smoothstep(0.,.015,edge));
     #include <tonemapping_fragment>
@@ -111,7 +112,7 @@ export function createWarpPortal(){
   group.add(new T.Mesh(artwork.geometry,artwork.frame));
   for(const lip of artwork.lips)group.add(new T.Mesh(lip,artwork.neon));
   const spill=new T.Mesh(artwork.floor,artwork.spill);
-  spill.rotation.x=-Math.PI/2;spill.position.y=.035;
+  spill.rotation.x=-Math.PI/2;spill.position.y=.095;
   group.add(spill);
   const clock={value:0},membrane=new T.ShaderMaterial({
     uniforms:{clock,shoulderFraction:{value:shoulder/(shoulder+rise)}},

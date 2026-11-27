@@ -159,7 +159,7 @@ export async function buildTown(host, actor) {
     setZone(name,entrance){
       trail=[];for(const print of prints){print.visible=false;print.userData.life=0;}zones.switchZone(name);zones.ready.then(()=>{mapReady.add(name);captureMap(name);}).catch(e=>console.error('Map overview',e));fx.clear();ringTime=0;ring.visible=false;
       const gate=zones.landmarks.find(l=>l.id===entrance&&l.to);
-      const inward=gate?.id==='exit'?1:-1;
+      const inward=gate&&gate.id!=='return'?1:-1;
       motion=null;shaft.visible=spark.visible=false;
       if(name==='town'&&!gate)player.copy(plazaStart);
       else player.set(gate?.x??0,0,gate?gate.z+inward*3:2);
