@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101923"><link rel="icon" href="data:,"><title>World of Eternity</title><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./journey.css"><link rel="preload" as="image" href="./art/eternity-battle.webp"><link rel="stylesheet" href="./eternity.css"><link rel="stylesheet" href="./adventure-hud.css"><link rel="stylesheet" href="./creator-stage.css"><link rel="stylesheet" href="./zone-chart.css"></head>
+<body>
+<div id="world"></div>
+<section id="entry" class="screen entrance">
+ <div class="battle-cover"></div><div class="battle-vignette"></div><div class="embers" aria-hidden="true"></div>
+ <div class="entry-copy"><div class="game-seal" aria-hidden="true">✧</div><h1><span>World of</span>Eternity</h1>
+ <div class="entry-controls"><div class="resource-line"><span id="load" role="status">กำลังโหลดทรัพยากร</span><output id="loadPercent">0%</output></div><progress id="resource" max="100" value="0"></progress>
+ <button class="gold" id="start" hidden>เริ่มเกม <b>→</b></button></div></div>
+</section>
+<section id="login" class="screen entrance" hidden><div class="battle-cover"></div><div class="battle-vignette"></div><div class="entry-copy auth">
+ <small>World of Eternity</small><h2>เข้าสู่เกม</h2><p>รอบทดสอบนี้เข้าเล่นได้ทันที ทั้งสามวิธีบันทึกตัวละครบนเครื่องนี้</p>
+ <button type="button" id="guest" class="gold">เล่นแบบผู้เยี่ยมชม <b>→</b></button><button type="button" id="google" class="login-choice"><b>G</b> Google Sign-in</button><button type="button" id="register" class="login-choice">สมัครสมาชิก</button>
+ <button id="loginBack" type="button" class="backlink">‹ กลับหน้าชื่อเกม</button></div></section>
+<section id="creator" class="screen" hidden>
+ <div class="cover"></div><div class="cover-shade"></div>
+ <aside class="hero-display"><div class="stage-orbit" aria-hidden="true"><canvas id="creatorSeal"></canvas></div><div class="seal-dust" aria-hidden="true"></div><div class="class-caption"><small>World of Eternity</small><strong id="heroClass">Novice</strong></div><div class="model-frame"><canvas id="paper" tabindex="0" aria-label="ตัวอย่างตัวละคร ลากหรือใช้ลูกศรซ้ายขวาเพื่อหมุน"></canvas><span id="modelLoad" role="status" hidden></span></div><div class="turn-controls"><button id="rotatePrev" type="button" aria-label="หมุนซ้าย">‹</button><span id="modelFacingLabel">360°</span><button id="rotateNext" type="button" aria-label="หมุนขวา">›</button><label class="model-zoom">ซูม <input type="range" id="modelZoom" min="1" max="1.75" step=".01" value="1" aria-label="ซูมตัวละคร"></label><button id="modelWalk" type="button" aria-pressed="false">ลองเดิน</button></div></aside>
+ <form id="profile"><div class="section-head"><button type="button" id="back" aria-label="กลับหน้าเริ่ม">‹</button><h2>สร้างตัวละคร</h2></div>
+ <div class="field"><label for="nickname">ชื่อตัวละคร</label><input id="nickname" maxlength="18" value="นักเดินทาง" autocomplete="off" required></div>
+ <div class="field"><span>เพศ</span><div id="gender" class="segments"></div></div>
+ <div id="jobRoster" aria-label="เลือกอาชีพ"></div><select id="job" aria-label="อาชีพ" hidden></select>
+ <details id="levelSettings"><summary>เลเวลสำหรับทดสอบ</summary><div class="jobLevels"><label>Base Lv. <input id="baseLevel" type="number" min="1" value="1" required></label><label>Job Lv. <input id="jobLevel" type="number" min="1" value="1" required></label></div></details>
+ <button type="button" id="inspect" class="jobSummary"></button><div id="colors"></div>
+ <label class="font-picker">ฟอนต์ไทย<select id="creatorFont"></select></label><button class="gold" id="enter">เข้าเมือง <b>→</b></button></form>
+</section>
+<section id="play" class="screen" hidden aria-label="เกม">
+ <div class="status panel"><canvas id="portrait" width="76" height="76"></canvas><div><strong id="playername"></strong><small id="playerjob"></small><div class="hp"><i id="health"></i><span id="hpText"></span></div><div class="hp sp"><i id="mana"></i><span id="spText"></span></div></div></div>
+ <button type="button" id="openZoneMap" class="mapbox panel" aria-label="เปิดแผนที่เพื่อเลือกจุดหมาย" aria-haspopup="dialog"><canvas id="map" width="160" height="160"></canvas><span id="mapName">นครระฆังหิมะ</span><small id="coords"></small></button>
+ <nav id="quickNav" aria-label="เมนูด่วน"><button id="bag">กระเป๋า</button><button id="market">ตลาด</button><button id="quickSkills">สกิล</button><button id="folioBtn">บันทึก</button><button id="menu">เมนู</button></nav>
+ <div class="objective panel" id="trainingObjective" hidden><i>✧</i><div><strong>ลานฝึกผู้เดินทาง</strong><span id="quest">เดินไปหาหุ่นฝึก แล้วโจมตี</span></div></div>
+ <button id="guide" class="panel" aria-pressed="false"><small id="trailTitle"></small><strong id="trailGoal"></strong><span class="guideRow"><span id="guideMode">เริ่ม AUTO</span><small id="guideHint"></small></span></button>
+ <button id="trialLink" hidden></button><div id="arrival" aria-hidden="true"><small></small><b></b><em></em></div>
+
+ <button id="doorBtn" hidden></button><button id="scrollBtn" hidden></button>
+ <div id="overheadName" aria-hidden="true"></div><img id="cardDrop" hidden alt=""><div id="battleText" aria-hidden="true"></div><div id="toast" role="status"></div><div id="targetLabel" class="target-tag">หุ่นฝึก <i></i></div>
+ <details id="eventFeed"><summary><span class="eventMark" aria-hidden="true">❧</span><span id="eventLatest"></span><span class="expandEvent" aria-hidden="true">⌃</span></summary><ol></ol></details>
+ <div id="joy" aria-label="จอยเดิน"><div id="knob"></div></div>
+ <div id="actions"></div>
+ <dialog id="settings"><h2>ตั้งค่าเกม</h2><div id="preferences"></div><label><input id="combatAudio" type="checkbox" checked> เสียงต่อสู้และสกิล</label><p>ลากจอยเพื่อเดิน · ลากพื้นเพื่อหมุนกล้อง · ใช้สองนิ้วเพื่อซูม<br>คอมพิวเตอร์ใช้ WASD หรือคลิกซ้ายที่มอนสเตอร์เพื่อตี คลิกซ้ายค้างบนพื้นเพื่อเดิน คลิกขวาลากเพื่อหมุน และล้อเมาส์เพื่อซูม</p><button id="resume" class="gold">กลับเข้าเกม</button><button id="stats" class="secondary">สเตตัสและสายสกิล</button><button id="rest" class="secondary">พักฟื้นที่ลานฝึก</button><button id="edit" class="secondary">ปรับตัวละคร</button></dialog>
+<dialog id="townWindow" aria-labelledby="townWindowTitle"><header><h2 id="townWindowTitle"></h2><button id="townWindowClose" aria-label="ปิดหน้าต่าง">×</button></header><div id="townWindowBody"></div></dialog>
+</section>
+<dialog id="zoneMap" aria-labelledby="zoneMapTitle">
+ <header><div><h2 id="zoneMapTitle"></h2><small id="zoneMapSize"></small></div><button type="button" id="closeZoneMap" aria-label="ปิดแผนที่">×</button></header>
+ <div class="chart-frame"><canvas id="zoneChart" tabindex="0" aria-label="เลือกจุดหมายบนแผนที่ ใช้ปุ่มลูกศรเลื่อนเป้าแล้วกด Enter เพื่อเดิน"></canvas>
+ <div class="chart-zoom"><button id="chartMinus" aria-label="ย่อแผนที่">−</button><button id="chartPlus" aria-label="ขยายแผนที่">+</button></div></div>
+ <footer><span class="chart-key"><i></i> คุณ <i></i> ประตูวาร์ป <i></i> NPC <i></i> มอนสเตอร์</span><span id="chartStatus" role="status"></span></footer>
+</dialog>
+<dialog id="journal" aria-labelledby="journalTitle">
+ <header><div><small id="journalKicker"></small><h2 id="journalTitle"></h2></div><button type="button" id="journalClose" aria-label="ปิดบันทึก">×</button></header>
+ <nav aria-label="หมวดบันทึก"><button data-pane="quest">ภารกิจ</button><button data-pane="atlas">แผนที่</button><button data-pane="cards">การ์ด</button><button data-pane="gear">อุปกรณ์</button></nav>
+ <div id="journalBody"></div></dialog>
+ <dialog id="jobBook" aria-labelledby="bookTitle"><header><div><h2 id="bookTitle"></h2><small id="bookLevels"></small></div><button id="closeBook" type="button" aria-label="ปิด">×</button></header>
+<h3>สเตตัสพื้นฐาน</h3><div id="coreStats"></div><p id="equippedStats" hidden></p><h3>โบนัสสะสมจาก Job Lv.</h3><div id="jobBonus"></div>
+<small id="gear"></small><details><summary>ค่าความเร็วอาวุธจากตาราง</summary><div id="coeffs"></div></details>
+<details><summary>สัมประสิทธิ์การเติบโตจากตาราง</summary><div id="growth"></div></details><details><summary id="treeHead">สายสกิล</summary><ul id="treeList"></ul></details>
+<p>HP และ SP เป็นค่าพื้นฐานตาม Base Lv. ค่าโจมตี ป้องกัน และความเร็วสุดท้ายหลังสวมอุปกรณ์ยังขาดสูตรในชุดข้อมูล</p>
+<p>ลานฝึกให้ลองท่าสกิลที่ Lv.1 โดยใช้อุปกรณ์ฝึกและหัก SP ตามข้อมูลสกิล เลเวลที่เลือกใช้สำหรับทดลอง</p></dialog>
+<div id="problem" hidden role="alert"><p></p><button onclick="location.reload()">ลองอีกครั้ง</button></div>
+<script type="module" src="./game.js"></script></body></html>

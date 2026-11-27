@@ -1,0 +1,383 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": {
+    "items/item_db_equip.yml": "29181b76cb3ad501c5efd0957b983dc272c7cf4e7e4505b434e8494a4fd5d9a1",
+    "items/item_db_etc.yml": "938b6edf228337fbdefb38a327c7cd58ba8fc6bf241cf5061fac556c7137ccfe",
+    "jobs/status.yml": "36619d32e8578d1fd1789ad935cab8a5e5ddf866e2377768c5ca6dd920d551dd",
+    "jobs/skill_db.yml": "f2748061dab3ed170e71fb530931e3e1be9eb623befae0af736ab3a367755039"
+  },
+  "procScale": 10000,
+  "cards": {
+    "PORING": {
+      "Id": 4001,
+      "AegisName": "Poring_Card",
+      "Name": "Poring Card",
+      "Locations": {
+        "Armor": true
+      },
+      "bonuses": {
+        "Luk": 2,
+        "perfectDodge": 1
+      },
+      "procs": []
+    },
+    "FABRE": {
+      "Id": 4002,
+      "AegisName": "Fabre_Card",
+      "Name": "Fabre Card",
+      "Locations": {
+        "Right_Hand": true
+      },
+      "bonuses": {
+        "Vit": 1,
+        "maxHp": 100
+      },
+      "procs": []
+    },
+    "ROCKER": {
+      "Id": 4021,
+      "AegisName": "Rocker_Card",
+      "Name": "Rocker Card",
+      "Locations": {
+        "Armor": true
+      },
+      "bonuses": {
+        "Dex": 1,
+        "baseAtk": 5
+      },
+      "procs": []
+    },
+    "SNAKE": {
+      "Id": 4037,
+      "AegisName": "Snake_Card",
+      "Name": "Snake Card",
+      "Locations": {
+        "Right_Hand": true
+      },
+      "bonuses": {
+        "baseAtk": 5
+      },
+      "procs": [
+        {
+          "trigger": "weaponHit",
+          "status": "Poison",
+          "rate": 500
+        }
+      ]
+    }
+  },
+  "equipment": {
+    "Knife": {
+      "Id": 1201,
+      "AegisName": "Knife",
+      "Name": "Knife",
+      "Type": "Weapon",
+      "SubType": "Dagger",
+      "Locations": {
+        "Right_Hand": true
+      },
+      "Slots": 3,
+      "Range": 1,
+      "WeaponLevel": 1,
+      "Attack": 17,
+      "MagicAttack": 0,
+      "Defense": 0,
+      "EquipLevelMin": 1,
+      "EquipLevelMax": 0,
+      "Jobs": {
+        "Alchemist": true,
+        "Archer": true,
+        "Assassin": true,
+        "BardDancer": true,
+        "Blacksmith": true,
+        "Crusader": true,
+        "Hunter": true,
+        "KagerouOboro": true,
+        "Knight": true,
+        "Mage": true,
+        "Merchant": true,
+        "Ninja": true,
+        "Novice": true,
+        "Rogue": true,
+        "Sage": true,
+        "SoulLinker": true,
+        "SuperNovice": true,
+        "Swordman": true,
+        "Thief": true,
+        "Wizard": true
+      },
+      "Classes": {
+        "All": true
+      },
+      "Gender": "Both"
+    },
+    "Cutter": {
+      "Id": 1204,
+      "AegisName": "Cutter",
+      "Name": "Cutter",
+      "Type": "Weapon",
+      "SubType": "Dagger",
+      "Locations": {
+        "Right_Hand": true
+      },
+      "Slots": 3,
+      "Range": 1,
+      "WeaponLevel": 1,
+      "Attack": 30,
+      "MagicAttack": 0,
+      "Defense": 0,
+      "EquipLevelMin": 1,
+      "EquipLevelMax": 0,
+      "Jobs": {
+        "Alchemist": true,
+        "Archer": true,
+        "Assassin": true,
+        "BardDancer": true,
+        "Blacksmith": true,
+        "Crusader": true,
+        "Hunter": true,
+        "KagerouOboro": true,
+        "Knight": true,
+        "Mage": true,
+        "Merchant": true,
+        "Ninja": true,
+        "Novice": true,
+        "Rogue": true,
+        "Sage": true,
+        "SoulLinker": true,
+        "SuperNovice": true,
+        "Swordman": true,
+        "Thief": true,
+        "Wizard": true
+      },
+      "Classes": {
+        "All": true
+      },
+      "Gender": "Both"
+    },
+    "Rod": {
+      "Id": 1601,
+      "AegisName": "Rod",
+      "Name": "Rod",
+      "Type": "Weapon",
+      "SubType": "Staff",
+      "Locations": {
+        "Right_Hand": true
+      },
+      "Slots": 3,
+      "Range": 1,
+      "WeaponLevel": 1,
+      "Attack": 15,
+      "MagicAttack": 30,
+      "Defense": 0,
+      "EquipLevelMin": 1,
+      "EquipLevelMax": 0,
+      "Jobs": {
+        "Acolyte": true,
+        "Mage": true,
+        "Monk": true,
+        "Novice": true,
+        "Priest": true,
+        "Sage": true,
+        "SoulLinker": true,
+        "SuperNovice": true,
+        "Wizard": true
+      },
+      "Classes": {
+        "All": true
+      },
+      "Gender": "Both"
+    },
+    "Cotton_Shirt_": {
+      "Id": 2302,
+      "AegisName": "Cotton_Shirt_",
+      "Name": "Cotton Shirt",
+      "Type": "Armor",
+      "Locations": {
+        "Armor": true
+      },
+      "Slots": 1,
+      "ArmorLevel": 1,
+      "Attack": 0,
+      "MagicAttack": 0,
+      "Defense": 10,
+      "EquipLevelMin": 0,
+      "EquipLevelMax": 0,
+      "Jobs": {
+        "All": true
+      },
+      "Classes": {
+        "All": true
+      },
+      "Gender": "Both"
+    },
+    "1LvSword": {
+      "Id": 500067,
+      "AegisName": "1LvSword",
+      "Name": "1Lv One-handed Swords",
+      "Type": "Weapon",
+      "SubType": "1hSword",
+      "Locations": {
+        "Right_Hand": true
+      },
+      "Slots": 4,
+      "Range": 1,
+      "WeaponLevel": 1,
+      "Attack": 10,
+      "MagicAttack": 10,
+      "Defense": 0,
+      "EquipLevelMin": 0,
+      "EquipLevelMax": 0,
+      "Jobs": {
+        "Novice": true,
+        "Swordman": true,
+        "Merchant": true,
+        "Thief": true,
+        "Knight": true,
+        "Blacksmith": true,
+        "Assassin": true,
+        "Crusader": true,
+        "Rogue": true,
+        "Alchemist": true,
+        "SuperNovice": true
+      },
+      "Classes": {
+        "All": true
+      },
+      "Gender": "Both"
+    },
+    "1LvAxe": {
+      "Id": 520024,
+      "AegisName": "1LvAxe",
+      "Name": "1Lv One-handed Axe.",
+      "Type": "Weapon",
+      "SubType": "1hAxe",
+      "Locations": {
+        "Right_Hand": true
+      },
+      "Slots": 4,
+      "Range": 1,
+      "WeaponLevel": 1,
+      "Attack": 10,
+      "MagicAttack": 10,
+      "Defense": 0,
+      "EquipLevelMin": 0,
+      "EquipLevelMax": 0,
+      "Jobs": {
+        "Alchemist": true,
+        "Assassin": true,
+        "Blacksmith": true,
+        "Crusader": true,
+        "Knight": true,
+        "Merchant": true,
+        "Novice": true,
+        "SuperNovice": true,
+        "Swordman": true
+      },
+      "Classes": {
+        "All": true
+      },
+      "Gender": "Both"
+    },
+    "1LvClub": {
+      "Id": 590056,
+      "AegisName": "1LvClub",
+      "Name": "1Lv One-handed Macee",
+      "Type": "Weapon",
+      "SubType": "Mace",
+      "Locations": {
+        "Right_Hand": true
+      },
+      "Slots": 4,
+      "Range": 1,
+      "WeaponLevel": 1,
+      "Attack": 10,
+      "MagicAttack": 10,
+      "Defense": 0,
+      "EquipLevelMin": 0,
+      "EquipLevelMax": 0,
+      "Jobs": {
+        "Acolyte": true,
+        "Alchemist": true,
+        "Blacksmith": true,
+        "Crusader": true,
+        "Knight": true,
+        "Merchant": true,
+        "Monk": true,
+        "Novice": true,
+        "SuperNovice": true,
+        "Priest": true,
+        "Swordman": true
+      },
+      "Classes": {
+        "All": true
+      },
+      "Gender": "Both"
+    },
+    "1LvBow": {
+      "Id": 700070,
+      "AegisName": "1LvBow",
+      "Name": "1Lv Bow",
+      "Type": "Weapon",
+      "SubType": "Bow",
+      "Locations": {
+        "Both_Hand": true
+      },
+      "Slots": 4,
+      "Range": 5,
+      "WeaponLevel": 1,
+      "Attack": 10,
+      "MagicAttack": 0,
+      "Defense": 0,
+      "EquipLevelMin": 0,
+      "EquipLevelMax": 0,
+      "Jobs": {
+        "Archer": true,
+        "BardDancer": true,
+        "Hunter": true,
+        "Rogue": true,
+        "Thief": true
+      },
+      "Classes": {
+        "All": true
+      },
+      "Gender": "Both",
+      "equipMagicAttackBonus": 10
+    }
+  },
+  "starterWeapon": {
+    "Novice": "Knife",
+    "Swordman": "1LvSword",
+    "Mage": "Rod",
+    "Archer": "1LvBow",
+    "Acolyte": "1LvClub",
+    "Merchant": "1LvAxe",
+    "Thief": "Cutter"
+  },
+  "starterArmor": "Cotton_Shirt_",
+  "statuses": {
+    "Poison": {
+      "durationSkill": "NPC_POISON",
+      "durationSkillId": 176,
+      "durationMs": 18000,
+      "fail": {
+        "Refresh": true,
+        "Inspiration": true,
+        "Poison": true,
+        "Dpoison": true,
+        "Protection": true
+      },
+      "flags": {
+        "SendOption": true,
+        "BossResist": true,
+        "StopAttacking": true,
+        "SpreadEffect": true
+      },
+      "calcFlags": {
+        "Def": true,
+        "Def2": true,
+        "Regen": true
+      }
+    }
+  }
+}

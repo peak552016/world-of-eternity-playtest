@@ -1,0 +1,588 @@
+{
+  "schemaVersion": 1,
+  "maps": {
+    "town": {
+      "sourceMap": "prontera",
+      "monsters": [],
+      "minLevel": 1,
+      "maxLevel": 1
+    },
+    "field": {
+      "sourceMap": "prt_fild08",
+      "monsters": [
+        "PORING",
+        "FABRE"
+      ],
+      "minLevel": 1,
+      "maxLevel": 6
+    },
+    "dungeon": {
+      "sourceMap": "prt_maze01",
+      "monsters": [
+        "ROCKER",
+        "SNAKE"
+      ],
+      "minLevel": 15,
+      "maxLevel": 18
+    }
+  },
+  "monsters": {
+    "PORING": {
+      "Id": 1002,
+      "AegisName": "PORING",
+      "Name": "Poring",
+      "WalkSpeed": 400,
+      "Level": 1,
+      "Hp": 55,
+      "Attack": 1,
+      "Attack2": 1,
+      "Defense": 2,
+      "MagicDefense": 5,
+      "AttackDelay": 1872,
+      "AttackMotion": 672,
+      "AttackRange": 1,
+      "SkillRange": 10,
+      "ChaseRange": 12,
+      "BaseExp": 150,
+      "JobExp": 40,
+      "Str": 6,
+      "Agi": 1,
+      "Vit": 1,
+      "Int": 0,
+      "Dex": 6,
+      "Luk": 5,
+      "Size": "Medium",
+      "Race": "Plant",
+      "Element": "Water",
+      "ElementLevel": 1,
+      "card": {
+        "Id": 4001,
+        "AegisName": "Poring_Card",
+        "Name": "Poring Card",
+        "Locations": {
+          "Armor": true
+        },
+        "Rate": 20
+      },
+      "spawns": [
+        {
+          "x": 0,
+          "y": 0,
+          "rx": 0,
+          "ry": 0,
+          "count": 20,
+          "delayMs": 5000,
+          "varianceMs": 0
+        },
+        {
+          "x": 305,
+          "y": 233,
+          "rx": 10,
+          "ry": 10,
+          "count": 2,
+          "delayMs": 15000,
+          "varianceMs": 0
+        },
+        {
+          "x": 271,
+          "y": 249,
+          "rx": 20,
+          "ry": 20,
+          "count": 5,
+          "delayMs": 15000,
+          "varianceMs": 0
+        },
+        {
+          "x": 94,
+          "y": 335,
+          "rx": 50,
+          "ry": 50,
+          "count": 20,
+          "delayMs": 10000,
+          "varianceMs": 0
+        },
+        {
+          "x": 166,
+          "y": 334,
+          "rx": 50,
+          "ry": 50,
+          "count": 20,
+          "delayMs": 10000,
+          "varianceMs": 0
+        },
+        {
+          "x": 253,
+          "y": 337,
+          "rx": 50,
+          "ry": 50,
+          "count": 20,
+          "delayMs": 10000,
+          "varianceMs": 0
+        }
+      ]
+    },
+    "FABRE": {
+      "Id": 1007,
+      "AegisName": "FABRE",
+      "Name": "Fabre",
+      "WalkSpeed": 400,
+      "Level": 6,
+      "Hp": 59,
+      "Attack": 1,
+      "Attack2": 3,
+      "Defense": 24,
+      "MagicDefense": 0,
+      "AttackDelay": 1672,
+      "AttackMotion": 672,
+      "AttackRange": 1,
+      "SkillRange": 10,
+      "ChaseRange": 12,
+      "BaseExp": 158,
+      "JobExp": 65,
+      "Str": 12,
+      "Agi": 5,
+      "Vit": 5,
+      "Int": 5,
+      "Dex": 12,
+      "Luk": 5,
+      "Size": "Small",
+      "Race": "Insect",
+      "Element": "Earth",
+      "ElementLevel": 1,
+      "card": {
+        "Id": 4002,
+        "AegisName": "Fabre_Card",
+        "Name": "Fabre Card",
+        "Locations": {
+          "Right_Hand": true
+        },
+        "Rate": 20
+      },
+      "spawns": [
+        {
+          "x": 0,
+          "y": 0,
+          "rx": 0,
+          "ry": 0,
+          "count": 10,
+          "delayMs": 5000,
+          "varianceMs": 0
+        },
+        {
+          "x": 305,
+          "y": 233,
+          "rx": 10,
+          "ry": 10,
+          "count": 2,
+          "delayMs": 15000,
+          "varianceMs": 0
+        },
+        {
+          "x": 271,
+          "y": 249,
+          "rx": 20,
+          "ry": 20,
+          "count": 5,
+          "delayMs": 15000,
+          "varianceMs": 0
+        },
+        {
+          "x": 70,
+          "y": 164,
+          "rx": 70,
+          "ry": 70,
+          "count": 20,
+          "delayMs": 10000,
+          "varianceMs": 0
+        },
+        {
+          "x": 144,
+          "y": 147,
+          "rx": 70,
+          "ry": 70,
+          "count": 20,
+          "delayMs": 10000,
+          "varianceMs": 0
+        },
+        {
+          "x": 263,
+          "y": 79,
+          "rx": 90,
+          "ry": 90,
+          "count": 20,
+          "delayMs": 10000,
+          "varianceMs": 0
+        }
+      ]
+    },
+    "ROCKER": {
+      "Id": 1052,
+      "AegisName": "ROCKER",
+      "Name": "Rocker",
+      "WalkSpeed": 200,
+      "Level": 15,
+      "Hp": 155,
+      "Attack": 6,
+      "Attack2": 5,
+      "Defense": 16,
+      "MagicDefense": 3,
+      "AttackDelay": 1864,
+      "AttackMotion": 864,
+      "AttackRange": 1,
+      "SkillRange": 10,
+      "ChaseRange": 12,
+      "BaseExp": 174,
+      "JobExp": 110,
+      "Str": 12,
+      "Agi": 18,
+      "Vit": 8,
+      "Int": 10,
+      "Dex": 17,
+      "Luk": 5,
+      "Size": "Medium",
+      "Race": "Insect",
+      "Element": "Earth",
+      "ElementLevel": 1,
+      "card": {
+        "Id": 4021,
+        "AegisName": "Rocker_Card",
+        "Name": "Rocker Card",
+        "Locations": {
+          "Armor": true
+        },
+        "Rate": 1
+      },
+      "spawns": [
+        {
+          "x": 179,
+          "y": 60,
+          "rx": 21,
+          "ry": 21,
+          "count": 5,
+          "delayMs": 120000,
+          "varianceMs": 40000
+        }
+      ]
+    },
+    "SNAKE": {
+      "Id": 1025,
+      "AegisName": "SNAKE",
+      "Name": "Boa",
+      "WalkSpeed": 200,
+      "Level": 18,
+      "Hp": 203,
+      "Attack": 9,
+      "Attack2": 5,
+      "Defense": 9,
+      "MagicDefense": 8,
+      "AttackDelay": 1576,
+      "AttackMotion": 576,
+      "AttackRange": 1,
+      "SkillRange": 10,
+      "ChaseRange": 12,
+      "BaseExp": 183,
+      "JobExp": 125,
+      "Str": 10,
+      "Agi": 8,
+      "Vit": 18,
+      "Int": 10,
+      "Dex": 14,
+      "Luk": 15,
+      "Size": "Medium",
+      "Race": "Brute",
+      "Element": "Earth",
+      "ElementLevel": 1,
+      "card": {
+        "Id": 4037,
+        "AegisName": "Snake_Card",
+        "Name": "Snake Card",
+        "Locations": {
+          "Right_Hand": true
+        },
+        "Rate": 10
+      },
+      "spawns": [
+        {
+          "x": 59,
+          "y": 60,
+          "rx": 21,
+          "ry": 21,
+          "count": 5,
+          "delayMs": 120000,
+          "varianceMs": 40000
+        }
+      ]
+    }
+  },
+  "weapons": {
+    "Novice": {
+      "Id": 1201,
+      "AegisName": "Knife",
+      "Name": "Knife",
+      "SubType": "Dagger",
+      "Range": 1,
+      "Slots": 3,
+      "WeaponLevel": 1,
+      "Attack": 17,
+      "Locations": {
+        "Right_Hand": true
+      },
+      "EquipLevelMin": 1,
+      "MagicAttack": 0
+    },
+    "Swordman": {
+      "Id": 500067,
+      "AegisName": "1LvSword",
+      "Name": "1Lv One-handed Swords",
+      "SubType": "1hSword",
+      "Range": 1,
+      "Slots": 4,
+      "WeaponLevel": 1,
+      "Attack": 10,
+      "Locations": {
+        "Right_Hand": true
+      },
+      "EquipLevelMin": 0,
+      "MagicAttack": 10
+    },
+    "Mage": {
+      "Id": 1601,
+      "AegisName": "Rod",
+      "Name": "Rod",
+      "SubType": "Staff",
+      "Range": 1,
+      "Slots": 3,
+      "WeaponLevel": 1,
+      "Attack": 15,
+      "Locations": {
+        "Right_Hand": true
+      },
+      "EquipLevelMin": 1,
+      "MagicAttack": 30
+    },
+    "Archer": {
+      "Id": 700070,
+      "AegisName": "1LvBow",
+      "Name": "1Lv Bow",
+      "SubType": "Bow",
+      "Range": 5,
+      "Slots": 4,
+      "WeaponLevel": 1,
+      "Attack": 10,
+      "Locations": {
+        "Both_Hand": true
+      },
+      "EquipLevelMin": 0,
+      "MagicAttack": 0,
+      "equipMagicAttackBonus": 10
+    },
+    "Acolyte": {
+      "Id": 590056,
+      "AegisName": "1LvClub",
+      "Name": "1Lv One-handed Macee",
+      "SubType": "Mace",
+      "Range": 1,
+      "Slots": 4,
+      "WeaponLevel": 1,
+      "Attack": 10,
+      "Locations": {
+        "Right_Hand": true
+      },
+      "EquipLevelMin": 0,
+      "MagicAttack": 10
+    },
+    "Merchant": {
+      "Id": 520024,
+      "AegisName": "1LvAxe",
+      "Name": "1Lv One-handed Axe.",
+      "SubType": "1hAxe",
+      "Range": 1,
+      "Slots": 4,
+      "WeaponLevel": 1,
+      "Attack": 10,
+      "Locations": {
+        "Right_Hand": true
+      },
+      "EquipLevelMin": 0,
+      "MagicAttack": 10
+    },
+    "Thief": {
+      "Id": 1204,
+      "AegisName": "Cutter",
+      "Name": "Cutter",
+      "SubType": "Dagger",
+      "Range": 1,
+      "Slots": 3,
+      "WeaponLevel": 1,
+      "Attack": 30,
+      "Locations": {
+        "Right_Hand": true
+      },
+      "EquipLevelMin": 1,
+      "MagicAttack": 0
+    }
+  },
+  "ammo": {
+    "Id": 1750,
+    "AegisName": "Arrow",
+    "Name": "Arrow",
+    "SubType": "Arrow",
+    "Attack": 25
+  },
+  "areaSkills": {
+    "SM_MAGNUM": {
+      "Id": 7,
+      "Name": "SM_MAGNUM",
+      "Description": "Magnum Break",
+      "rank": 1,
+      "area": 2,
+      "sp": 30,
+      "target": "Self",
+      "element": "Fire",
+      "range": 0,
+      "requires": {
+        "SpCost": 30
+      }
+    },
+    "MG_NAPALMBEAT": {
+      "Id": 11,
+      "Name": "MG_NAPALMBEAT",
+      "Description": "Napalm Beat",
+      "rank": 1,
+      "area": 1,
+      "sp": 9,
+      "target": "Attack",
+      "element": "Ghost",
+      "range": 9,
+      "requires": {
+        "SpCost": [
+          {
+            "Level": 1,
+            "Amount": 9
+          },
+          {
+            "Level": 2,
+            "Amount": 9
+          },
+          {
+            "Level": 3,
+            "Amount": 9
+          },
+          {
+            "Level": 4,
+            "Amount": 12
+          },
+          {
+            "Level": 5,
+            "Amount": 12
+          },
+          {
+            "Level": 6,
+            "Amount": 12
+          },
+          {
+            "Level": 7,
+            "Amount": 15
+          },
+          {
+            "Level": 8,
+            "Amount": 15
+          },
+          {
+            "Level": 9,
+            "Amount": 15
+          },
+          {
+            "Level": 10,
+            "Amount": 18
+          }
+        ]
+      }
+    },
+    "MG_FIREBALL": {
+      "Id": 17,
+      "Name": "MG_FIREBALL",
+      "Description": "Fire Ball",
+      "rank": 1,
+      "area": 2,
+      "sp": 25,
+      "target": "Attack",
+      "element": "Fire",
+      "range": 9,
+      "requires": {
+        "SpCost": 25
+      }
+    },
+    "AL_RUWACH": {
+      "Id": 24,
+      "Name": "AL_RUWACH",
+      "Description": "Ruwach",
+      "rank": 1,
+      "area": 2,
+      "sp": 10,
+      "target": "Self",
+      "element": "Holy",
+      "range": 0,
+      "requires": {
+        "SpCost": 10
+      }
+    },
+    "AC_SHOWER": {
+      "Id": 47,
+      "Name": "AC_SHOWER",
+      "Description": "Arrow Shower",
+      "rank": 1,
+      "area": 1,
+      "sp": 15,
+      "target": "Ground",
+      "element": "Weapon",
+      "range": -9,
+      "requires": {
+        "SpCost": 15,
+        "Weapon": {
+          "Bow": true
+        },
+        "Ammo": {
+          "Arrow": true
+        },
+        "AmmoAmount": 1
+      }
+    },
+    "MC_CARTREVOLUTION": {
+      "Id": 153,
+      "Name": "MC_CARTREVOLUTION",
+      "Description": "Cart Revolution",
+      "rank": 1,
+      "area": 1,
+      "sp": 12,
+      "target": "Attack",
+      "element": "Weapon",
+      "range": 1,
+      "requires": {
+        "SpCost": 12,
+        "State": "Cart"
+      }
+    }
+  },
+  "scroll": {
+    "Id": 696,
+    "Name": "Level 1 Fire Ball",
+    "AegisName": "Fire_Scroll_2_1",
+    "Type": "DelayConsume",
+    "skill": "MG_FIREBALL",
+    "rank": 1
+  },
+  "dropRateScale": 10000,
+  "sourceSha256": {
+    "monsters/mob_db.yml": "f752eb47f56e829d041eea4a65d768309b751a0e896c0d96b0514defa59f475b",
+    "items/item_db_equip.yml": "29181b76cb3ad501c5efd0957b983dc272c7cf4e7e4505b434e8494a4fd5d9a1",
+    "items/item_db_etc.yml": "938b6edf228337fbdefb38a327c7cd58ba8fc6bf241cf5061fac556c7137ccfe",
+    "items/item_db_usable.yml": "c2601c3a5c763b50e0d0c038d65a7b60f4f4babe8f35c12049072f27c19d5144",
+    "jobs/skill_db.yml": "f2748061dab3ed170e71fb530931e3e1be9eb623befae0af736ab3a367755039",
+    "world/quest_db.yml": "39fad36fc268364e3b2afba9bc00965e055073a2b6e5a102c3939762a4a7896e",
+    "monsters/spawns/re/fields/prontera.txt": "cfb865ff0c5865dcc04b7b5f5ad0da97173dd6cf3769f3d1d29a383fc0bbe25e",
+    "monsters/spawns/re/dungeons/prt_maze.txt": "40c9fc110e9162113141c790a3117e9842e312bf9d7f594f23b4213396e200b0",
+    "world/warps/common/cities/prontera.txt": "092da73d001880507bb69e0db324c4d801e51cf7dffd7a064c966f4ac06899ae",
+    "world/warps/re/fields/prontera_fild.txt": "7cd121c91d6806e511d97221efb134b92fe155a0358e8f07d869b2d1cedab784"
+  }
+}
