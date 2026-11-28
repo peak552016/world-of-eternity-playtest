@@ -38,7 +38,7 @@ export async function buildTown(host, actor) {
   const flakeGeo=new T.BufferGeometry();flakeGeo.setAttribute('position',new T.BufferAttribute(flakes,3));
   const motes=new T.Points(flakeGeo,new T.PointsMaterial({color:0xf5f9ff,size:.052,transparent:true,opacity:.8}));
   scene.add(motes);
-  const cameraPitch=T.MathUtils.degToRad(50);
+  const cameraPitch=T.MathUtils.degToRad(32);
   const cameraFocus=new T.Vector3();
   const defaultDistance=15.5;
   let yaw=0,range=defaultDistance,goalRange=defaultDistance,direction=new T.Vector2(0,-1),stride=0,ringTime=0;
@@ -163,7 +163,11 @@ export async function buildTown(host, actor) {
       motion=null;shaft.visible=spark.visible=false;
       if(name==='town'&&!gate)player.copy(plazaStart);
       else player.set(gate?.x??0,0,gate?gate.z+inward*3:2);
-      stride=0;velocity.set(0,0);lastStance=-1;hitFlash=0;direction.set(0,inward);
+      stride=0;velocity.set(0,0);lastStance=-1;hitFlash=0;
+      if(name==='town' && !gate){
+        const welcomeHeading=yaw+Math.PI/6;
+        direction.set(Math.sin(welcomeHeading),Math.cos(welcomeHeading));
+      }else direction.set(0,inward);
       flakeGeo.setDrawRange(0,name==='town'?44:name==='field'?92:55);
       motes.material.color.setHex(name==='town'?0xffedc5:name==='field'?0xffe6a5:0xb6ffbf);
       motes.material.size=name==='dungeon' ? .077 : .052;

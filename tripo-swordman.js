@@ -76,7 +76,13 @@ export async function createTripoSwordman(profile, options, makeRig, bindWeights
   mesh.add(outline); mesh.frustumCulled=outline.frustumCulled=false;
   const height=options.height||1.98;
   mesh.scale.setScalar(height); group.add(mesh);
-  const tick=makeMotion(profile,bones,material,null,0);
+  const pose=makeMotion(profile,bones,material,null,0);
+  const head=skeleton.getBoneByName('head');
+  function tick(dt,state){
+    pose(dt,state);
+    // Give the world pose a raised eyeline while preserving authored turns and hit reactions.
+    if(!options.preview)head.rotation.x-=.24;
+  }
   tick(0);
   let hud, released=false;
   return {group,height,tick,get portraitSource(){return hud ??= portrait(mesh,height);},
