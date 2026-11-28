@@ -177,7 +177,7 @@ export async function createCC0Actor(profile,options={}){
 
 // HUD portrait sheet: matches the 5 x 192 turntable crop used by game.js (head at 41..149, 9..117).
 let portraitRenderer=null;
-function renderPortrait(rig,height){
+export function renderPortrait(rig,height){
   const sheet=document.createElement('canvas');sheet.width=960;sheet.height=252;
   try{
     portraitRenderer??=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});

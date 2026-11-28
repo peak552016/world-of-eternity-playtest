@@ -4,6 +4,7 @@ import {bindGait,loadGait,sampleFeet} from './gait.js';
 import {measureFooting} from './actor-shadow.js';
 
 export async function attachTownPainting(actor,profile){
+  if(actor.group.userData.tripo)return actor;
   if(['cc0','mesh'].includes(new URLSearchParams(location.search).get('actors')))return actor;
   const [atlas,flow]=await Promise.all([makeAtlas(profile,true),loadGait(profile)]);
   const skin=new T.CanvasTexture(atlas);

@@ -3,7 +3,9 @@ import {makeAtlas,getTurntableRegions} from './appearance.js';
 import {buildPaintedVolume} from './painted-volume.js';
 import {looks} from './jobs.js';
 import {createHead,chinRow,wearsHeadwear,paintHeadwear} from './character-head.js';
-import {createCC0Actor,hasRecipe} from './cc0-actors.js';
+import {createCC0Actor,hasRecipe,renderPortrait} from './cc0-actors.js';
+
+import {isTripoSwordman,createTripoSwordman} from './tripo-swordman.js';
 
 // Pilot switch for owner review: ?actors=cc0 uses the adapted CC0 models where a recipe exists.
 const actorSet=new URLSearchParams(globalThis.location?.search||'').get('actors')==='cc0'?'cc0':'painted';
@@ -204,25 +206,8 @@ function gesture(bones,t,style){
   }
 }
 
-export async function createWorldActor(profile,options={}){
-  if(actorSet==='cc0'&&hasRecipe(profile,options.role))return createCC0Actor(profile,options);
-  const paint=await makeAtlas(profile,false,true),volume=await buildPaintedVolume(profile,paint);
-  const original=volume.getObjectByName('paintedBody'),key=profile.job+'-'+profile.gender;
-  let resource=shared.get(key);
-  if(!resource){resource={geometry:compactGeometry(original.geometry,profile),users:0};shared.set(key,resource);}
-  resource.users++;original.geometry.dispose();
-  const material=original.material,draw=document.createElement('canvas');
-  draw.width=1280;draw.height=336;draw.getContext('2d').drawImage(paint,0,0,draw.width,draw.height);
-  material.map.image=draw;material.map.anisotropy=2;material.map.needsUpdate=true;
-  const group=new T.Group(),bones=makeRig(),skeleton=new T.Skeleton(bones),mesh=new T.SkinnedMesh(resource.geometry,material);
-  mesh.name='Painted actor';mesh.add(bones[0]);mesh.updateMatrixWorld(true);mesh.bind(skeleton);
-  mesh.boundingSphere=resource.geometry.boundingSphere.clone();mesh.boundingSphere.radius+=.21;
-  const height=options.height||1.98;mesh.scale.setScalar(height);
-  group.name=options.role||'Player';group.userData.profile=key;group.userData.worldActor=true;group.add(mesh);
-  const headModel=wearsHeadwear(profile.job)?null:createHead(profile,paint,await getTurntableRegions(profile),original.geometry.boundingBox,bones[2]);
-  if(!headModel)paintHeadwear(material);
-  const detail=options.role?residentDetails(options.role,bones,resource.geometry):null;
-  let time=options.offset||0,weight=0,released=false;
+function makeActorMotion(profile,bones,material,headModel,offset){
+  let time=offset,weight=0;
   function tick(dt,state={}){
     time+=dt;
     const speed=Math.max(0,state.speed||0),phase=TAU*(state.phase||0),s=Math.sin(phase),c=Math.cos(phase);
@@ -244,6 +229,30 @@ export async function createWorldActor(profile,options={}){
     if(Number.isFinite(state.attack)&&state.attack>=0&&state.attack<=1)gesture(bones,state.attack,state.style||looks[profile.job]?.style);
     material.color.setRGB(1,1-flash*.39,1-flash*.48);headModel?.tint(material.color);
   }
+  return tick;
+}
+
+export async function createWorldActor(profile,options={}){
+  if(actorSet==='cc0'&&hasRecipe(profile,options.role))return createCC0Actor(profile,options);
+  if(!options.role && isTripoSwordman(profile))return createTripoSwordman(profile,options,makeRig,bindWeights,makeActorMotion,renderPortrait);
+  const paint=await makeAtlas(profile,false,true),volume=await buildPaintedVolume(profile,paint);
+  const original=volume.getObjectByName('paintedBody'),key=profile.job+'-'+profile.gender;
+  let resource=shared.get(key);
+  if(!resource){resource={geometry:compactGeometry(original.geometry,profile),users:0};shared.set(key,resource);}
+  resource.users++;original.geometry.dispose();
+  const material=original.material,draw=document.createElement('canvas');
+  draw.width=1280;draw.height=336;draw.getContext('2d').drawImage(paint,0,0,draw.width,draw.height);
+  material.map.image=draw;material.map.anisotropy=2;material.map.needsUpdate=true;
+  const group=new T.Group(),bones=makeRig(),skeleton=new T.Skeleton(bones),mesh=new T.SkinnedMesh(resource.geometry,material);
+  mesh.name='Painted actor';mesh.add(bones[0]);mesh.updateMatrixWorld(true);mesh.bind(skeleton);
+  mesh.boundingSphere=resource.geometry.boundingSphere.clone();mesh.boundingSphere.radius+=.21;
+  const height=options.height||1.98;mesh.scale.setScalar(height);
+  group.name=options.role||'Player';group.userData.profile=key;group.userData.worldActor=true;group.add(mesh);
+  const headModel=wearsHeadwear(profile.job)?null:createHead(profile,paint,await getTurntableRegions(profile),original.geometry.boundingBox,bones[2]);
+  if(!headModel)paintHeadwear(material);
+  const detail=options.role?residentDetails(options.role,bones,resource.geometry):null;
+  let released=false;
+  const tick=makeActorMotion(profile,bones,material,headModel,options.offset||0);
   tick(0);
   function dispose(){
     if(released)return;released=true;

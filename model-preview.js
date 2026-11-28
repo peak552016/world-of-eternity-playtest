@@ -2,13 +2,14 @@ import * as T from './vendor/three.module.min.js';
 import {createWorldActor} from './world-actors.js';
 
 import {createIllustratedTurn} from './creator-turn.js';
+import {isTripoSwordman} from './tripo-swordman.js';
 import {engraveSeal} from './creator-seal.js';
 
 const reviewWorldActor=['cc0','mesh'].includes(new URLSearchParams(location.search).get('actors'));
 
 async function createFigure(profile){
-  if(!reviewWorldActor)return createIllustratedTurn(profile);
-  const actor=await createWorldActor(profile);
+  if(!reviewWorldActor&&!isTripoSwordman(profile))return createIllustratedTurn(profile);
+  const actor=await createWorldActor(profile,{preview:true});
   const group=actor.group;group.scale.multiplyScalar(.91/actor.height);
   group.userData.pose=(yaw,phase,weight,dt)=>{
     group.rotation.y=yaw;actor.tick(dt,{speed:weight*4.7,phase,attack:null,hit:0,heading:yaw});
